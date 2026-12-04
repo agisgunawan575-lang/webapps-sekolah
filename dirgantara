@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Database Siswa – SMA DIRGANTARA</title>
+<style>
+:root{--bg:#f3f6f4;--sf:#fff;--tx:#18261f;--mu:#5d6e65;--ac:#0f6b4f;--ac2:#e8f3ee;--bd:#d5dfd9;--wr:#b4452c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a16;--sf:#1a2520;--tx:#e6efe9;--mu:#98aba1;--ac:#4fc496;--ac2:#21332b;--bd:#2d3f36;--wr:#f08a70}}
+:root[data-theme="dark"]{--bg:#121a16;--sf:#1a2520;--tx:#e6efe9;--mu:#98aba1;--ac:#4fc496;--ac2:#21332b;--bd:#2d3f36;--wr:#f08a70}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+header{padding:18px 16px 8px;max-width:1000px;margin:auto}
+h1{font:700 22px/1.2 Georgia,"Times New Roman",serif;margin:0}
+header p{margin:2px 0 0;color:var(--mu);font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:1000px;margin:auto}
+nav button{white-space:nowrap;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:7px 13px;border-radius:20px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1000px;margin:auto;padding:8px 16px 40px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.k b{display:block;font:700 26px Georgia,serif;color:var(--ac)}
+.k span{color:var(--mu);font-size:13px}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.box h2{font:700 16px Georgia,serif;margin:0 0 8px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mu);font-weight:600}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%}
+button.b{border:0;background:var(--ac);color:#fff;padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+button.s{border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:5px 10px;border-radius:8px;font:inherit;cursor:pointer;margin-right:4px}
+button.d{color:var(--wr)}
+.bar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.bar input,.bar select{flex:1;min-width:140px;width:auto}
+.tag{padding:2px 9px;border-radius:12px;background:var(--ac2);color:var(--ac);font-size:12px}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;z-index:20}
+#md .in{background:var(--sf);border-radius:12px;padding:16px;width:100%;max-width:640px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:2px}
+h3{font:700 14px Georgia,serif;margin:14px 0 6px;color:var(--ac)}
+.dc{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:13px}
+.dc span{flex:1}
+.dc input{width:auto;max-width:55%}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media print{nav,header p,.bar,button,#md{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header><h1 id="sn">Database Siswa</h1><p>Kelas P1 · data tersimpan di browser ini</p></header>
+<nav id="nv"></nav>
+<main id="m"></main>
+<div id="md"><div class="in" id="mi"></div></div>
+<script>
+const KEY='sisdb2';
+const RAW=`Agis Putri Gunawan|41182191240002
+Alif Akbar Fauzan|41182191240011
+Farhan Komaruzaman|41182191240026
+Albert Christopher Purba|41182191240010
+Fernandi Adi Kurnia|41182191240028
+Dani Cahyadi|41182191240019
+Emir Azkia Hazel Avicenna|41182191240023
+Fondi Zufar Saviola|41182191240031
+Afif Firdaus|41182191240001
+Faliq Azkia Rahim|41182191240025
+Ahmad Mughni Labib|41182191240004
+Francis Xavier Ariel Paath|41182191240032
+Firza Wahyu Bramantya|41182191340030
+Andrian Fattah Rizkiansyah|41182191240012
+Cahya Azi Saputra|41182191240017
+Bagas Sembaga Kusuma|41182191240015
+Ahmad Fauzi|41182191240003
+Firman Maulana Putra|41182191240029
+Zaid Alfarezt Zahran|41182191240082
+Faiza Dea|41182191240024
+Farid Aivan Jabar|41182191240027
+Danang Wahyu Pratama|41182191240018
+Baihaqi Zain|41182191240016
+Dhikha Putra Sumarna|41182191240021`;
+const F=[['nis','Nomor Induk Siswa'],['nisn','NISN'],['nama','Nama lengkap'],['kelas','Kelas'],['jk','Jenis kelamin','L,P'],['tmp','Tempat lahir'],['tgl','Tanggal lahir','date'],['alamat','Alamat siswa'],['kontak','Kontak siswa'],['status','Status siswa','Aktif,Mutasi Masuk,Mutasi Keluar,Lulus'],
+['masuk','Tahun masuk'],['keluar','Tahun keluar'],['jurusan','Jurusan'],['ijazah','Nomor ijazah'],['skhun','Nomor SKHUN'],['riwayat','Riwayat akademik'],
+['ayah','Nama ayah'],['ibu','Nama ibu'],['wali','Nama wali'],['kerja','Pekerjaan orang tua'],['aortu','Alamat orang tua'],['tortu','Kontak orang tua'],['mut','Keterangan mutasi']];
+const SEC={nis:'Biodata siswa',masuk:'Akademik',ayah:'Orang tua / wali'};
+const DOCS=[['ijazah','Ijazah'],['akta','Akta kelahiran'],['kk','Kartu keluarga'],['lain','Dokumen pendukung']];
+let D,V='dash',Q='',FS='',LOG=[],SET={sekolah:'SMA DIRGANTARA'};
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r){D=r.d;LOG=r.l||[];SET=r.s||SET;if(SET.sekolah=='Nama Sekolah')SET.sekolah='SMA DIRGANTARA';return}}catch(e){}
+D=RAW.split('\n').map((l,i)=>{const[a,b]=l.split('|');return{id:i+1,nama:a,nisn:b,kelas:'P1',status:'Aktif',masuk:'2024',docs:{}}});LOG=['Data awal 24 siswa dimuat']}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({d:D,l:LOG.slice(0,100),s:SET}))}catch(e){}}
+function lg(t){LOG.unshift(new Date().toLocaleString('id-ID')+' – '+t)}
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS=[['dash','Dashboard'],['siswa','Data siswa'],['mutasi','Mutasi'],['alumni','Alumni'],['lap','Laporan'],['set','Pengaturan']];
+function nav(){document.getElementById('nv').innerHTML=TABS.map(t=>`<button class="${V==t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');document.getElementById('sn').textContent='Database Siswa – '+SET.sekolah}
+function go(v){V=v;Q='';FS='';render()}
+function cnt(f){return D.filter(f).length}
+function table(rows,acts){return `<div class="tw"><table><tr><th>No</th><th>Nama</th><th>Kelas</th><th>NISN</th><th>Status</th><th></th></tr>${rows.map((s,i)=>`<tr><td>${i+1}</td><td>${e(s.nama)}</td><td>${e(s.kelas)}</td><td>${e(s.nisn)}</td><td><span class="tag">${e(s.status)}</span></td><td>${acts?`<button class="s" onclick="edit(${s.id})">Detail</button><button class="s d" onclick="del(${s.id})">Hapus</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6">Belum ada data.</td></tr>'}</table></div>`}
+function filt(){const q=Q.toLowerCase();return D.filter(s=>(!FS||s.status==FS)&&(!q||(s.nama+s.nisn+(s.nis||'')+s.kelas).toLowerCase().includes(q)))}
+function render(){nav();const m=document.getElementById('m');
+if(V=='dash'){const L=D.filter(s=>s.jk=='L').length,P=D.filter(s=>s.jk=='P').length,dk=D.filter(s=>DOCS.every(d=>s.docs&&s.docs[d[0]])).length;
+m.innerHTML=`<div class="g"><div class="k"><b>${D.length}</b><span>Total siswa</span></div><div class="k"><b>${cnt(s=>s.status=='Aktif')}</b><span>Aktif</span></div><div class="k"><b>${cnt(s=>/Mutasi/.test(s.status))}</b><span>Mutasi</span></div><div class="k"><b>${cnt(s=>s.status=='Lulus')}</b><span>Alumni</span></div><div class="k"><b>${L} / ${P}</b><span>Laki-laki / perempuan</span></div><div class="k"><b>${dk}</b><span>Dokumen lengkap</span></div></div>
+<div class="box"><h2>Pencarian cepat</h2><input placeholder="Cari nama atau NISN" oninput="Q=this.value;qs()"><div id="qr"></div></div>
+<div class="box"><h2>Log aktivitas terbaru</h2>${LOG.slice(0,5).map(x=>`<div>${e(x)}</div>`).join('')}</div>`}
+else if(V=='siswa'){m.innerHTML=`<div class="bar"><input id="q" placeholder="Cari nama, NISN, kelas" value="${e(Q)}" oninput="Q=this.value;tb()"><select onchange="FS=this.value;tb()"><option value="">Semua status</option>${F[9][2].split(',').map(x=>`<option ${FS==x?'selected':''}>${x}</option>`).join('')}</select><button class="b" onclick="edit(0)">Tambah siswa</button></div><div class="box" id="tb"></div>`;tb()}
+else if(V=='mutasi'){m.innerHTML=`<div class="box"><h2>Data mutasi masuk dan keluar</h2>${table(D.filter(s=>/Mutasi/.test(s.status)),true)}<p style="color:var(--mu)">Ubah status siswa lewat tombol Detail untuk mencatat mutasi.</p></div>`}
+else if(V=='alumni'){m.innerHTML=`<div class="box"><h2>Alumni dan kelulusan</h2>${table(D.filter(s=>s.status=='Lulus'),true)}<p style="color:var(--mu)">Ubah status menjadi Lulus lewat tombol Detail.</p></div>`}
+else if(V=='lap'){m.innerHTML=`<div class="box"><h2>Rekap data akademik</h2><div class="tw"><table><tr><th>Kelas</th><th>Aktif</th><th>Mutasi</th><th>Lulus</th><th>Total</th></tr>${[...new Set(D.map(s=>s.kelas))].map(k=>{const r=D.filter(s=>s.kelas==k);return`<tr><td>${e(k)}</td><td>${r.filter(s=>s.status=='Aktif').length}</td><td>${r.filter(s=>/Mutasi/.test(s.status)).length}</td><td>${r.filter(s=>s.status=='Lulus').length}</td><td>${r.length}</td></tr>`}).join('')}</table></div></div>
+<div class="box"><h2>Laporan data siswa</h2>${table(D,false)}</div>
+<div class="box"><h2>Cetak dan ekspor</h2><p>Cetak PDF: pakai menu Export → PDF di halaman artifact ini.</p><button class="b" onclick="csv()">Salin data sebagai CSV</button><textarea id="ex" rows="5" style="display:none;margin-top:8px"></textarea></div>`}
+else{m.innerHTML=`<div class="box"><h2>Profil sekolah</h2><label>Nama sekolah</label><input id="sk" value="${e(SET.sekolah)}"><br><br><button class="b" onclick="SET.sekolah=document.getElementById('sk').value||'SMA DIRGANTARA';lg('Profil sekolah diubah');save();render()">Simpan profil</button></div>
+<div class="box"><h2>Backup database</h2><button class="b" onclick="bk()">Tampilkan backup</button> <button class="s" onclick="rs()">Pulihkan dari teks</button><textarea id="bx" rows="6" style="margin-top:8px" placeholder="Teks backup (JSON) muncul di sini. Tempel backup lama lalu tekan Pulihkan."></textarea></div>
+<div class="box"><h2>Log aktivitas pengguna</h2>${LOG.map(x=>`<div>${e(x)}</div>`).join('')}</div>`}}
+function tb(){document.getElementById('tb').innerHTML=table(filt(),true)}
+function qs(){const r=document.getElementById('qr');r.innerHTML=Q?table(filt().slice(0,8),false):''}
+function edit(id){const s=id?D.find(x=>x.id==id):{docs:{},status:'Aktif',kelas:'P1'};
+const f=F.map(x=>`${SEC[x[0]]?`<h3 style="grid-column:1/-1">${SEC[x[0]]}</h3>`:''}<div><label>${x[1]}</label>${x[2]&&x[2]!='date'?`<select name="${x[0]}">${x[2].split(',').map(o=>`<option ${s[x[0]]==o?'selected':''}>${o}</option>`).join('')}</select>`:`<input name="${x[0]}" type="${x[2]||'text'}" value="${e(s[x[0]])}">`}</div>`).join('');
+document.getElementById('mi').innerHTML=`<h2 style="font-family:Georgia,serif;margin-top:0">${id?'Detail siswa':'Tambah siswa'}</h2><div class="fg" id="ff">${f}</div><h3>Dokumen digital</h3>${DOCS.map(d=>`<div class="dc"><span>${d[1]}${s.docs[d[0]]?': <b>'+e(s.docs[d[0]])+'</b>':' (belum ada)'}</span><input type="file" data-d="${d[0]}"></div>`).join('')}<p style="font-size:12px;color:var(--mu)">Yang tersimpan hanya nama file sebagai arsip pencatatan.</p><div style="display:flex;gap:8px;margin-top:10px"><button class="b" onclick="sv(${id})">Simpan</button><button class="s" onclick="cl()">Batal</button></div>`;
+document.getElementById('md').style.display='flex'}
+function cl(){document.getElementById('md').style.display='none'}
+function sv(id){const o=id?D.find(x=>x.id==id):{id:Math.max(0,...D.map(x=>x.id))+1,docs:{}};
+document.querySelectorAll('#ff [name]').forEach(i=>o[i.name]=i.value.trim());
+if(!o.nama||!o.nisn){alert&&0;document.getElementById('ff').insertAdjacentHTML('afterbegin','<p style="grid-column:1/-1;color:var(--wr)">Nama dan NISN wajib diisi.</p>');return}
+document.querySelectorAll('#mi input[type=file]').forEach(i=>{if(i.files[0])o.docs[i.dataset.d]=i.files[0].name});
+if(!id)D.push(o);lg((id?'Mengubah ':'Menambah ')+o.nama);save();cl();render()}
+function del(id){const s=D.find(x=>x.id==id);document.getElementById('mi').innerHTML=`<p>Hapus data <b>${e(s.nama)}</b>? Tindakan ini tidak bisa dibatalkan.</p><button class="b" style="background:var(--wr)" onclick="D=D.filter(x=>x.id!=${id});lg('Menghapus ${e(s.nama)}');save();cl();render()">Hapus</button> <button class="s" onclick="cl()">Batal</button>`;document.getElementById('md').style.display='flex'}
+function csv(){const k=F.map(x=>x[0]),t=[F.map(x=>x[1]).join(',')].concat(D.map(s=>k.map(c=>'"'+String(s[c]||'').replace(/"/g,'""')+'"').join(','))).join('\n');
+const x=document.getElementById('ex');x.style.display='block';x.value=t;x.select();try{navigator.clipboard.writeText(t)}catch(_){}}
+function bk(){document.getElementById('bx').value=JSON.stringify({d:D,s:SET})}
+function rs(){try{const r=JSON.parse(document.getElementById('bx').value);D=r.d;SET=r.s||SET;lg('Database dipulihkan');save();render()}catch(_){document.getElementById('bx').value='Teks backup tidak valid.'}}
+load();render();
+</script>
